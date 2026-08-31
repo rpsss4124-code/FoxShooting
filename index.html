@@ -1,0 +1,6470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fox Shooter - Offline Game</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+    <!-- ============================= -->
+    <!-- FOX SHOOTER - LOADING SCREEN -->
+    <!-- ============================= -->
+
+
+    <div id="loadingScreen" class="screen active">
+
+
+        <div class="loading-content">
+
+
+            <h1 class="game-title">FOX SHOOTER</h1>
+
+
+            <p class="loading-text">
+                Loading Game...
+            </p>
+
+
+            <div class="loading-bar">
+                <div id="loadingProgress"></div>
+            </div>
+
+
+            <p class="offline-text">
+                OFFLINE GAME
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LOBBY -->
+    <!-- ============================= -->
+
+
+    <div id="lobbyScreen" class="screen">
+
+
+        <!-- Full-screen fox background -->
+        <div class="lobby-background"></div>
+
+
+        <!-- Top-left profile -->
+        <button id="profileButton" class="profile-button">
+            <div class="profile-icon">👤</div>
+
+
+            <div class="profile-info">
+                <span id="profileName">Player</span>
+                <span id="profileId">ID: 100001</span>
+                <span id="profileLevel">Level 1</span>
+            </div>
+        </button>
+
+
+
+
+        <!-- Coins - profile के just right side -->
+        <div id="coinPanel" class="coin-panel">
+            <span class="coin-icon">🪙</span>
+            <span id="coinAmount">0</span>
+        </div>
+
+
+
+
+        <!-- Settings - top-right -->
+        <button id="settingsButton" class="settings-button">
+            ⚙️
+        </button>
+
+
+
+
+        <!-- Character in the centre -->
+        <div id="lobbyCharacter" class="lobby-character">
+            <div class="character-placeholder">
+                SHOOTER
+            </div>
+        </div>
+
+
+
+
+        <!-- Left-middle menu -->
+        <div class="left-menu">
+
+
+            <!-- Gun changing -->
+            <button id="gunButton" class="menu-button">
+                🔫
+                <span>Gun</span>
+            </button>
+
+
+            <!-- Shooter changing -->
+            <button id="shooterButton" class="menu-button">
+                🧑
+                <span>Shooter</span>
+            </button>
+
+
+            <!-- History -->
+            <button id="historyButton" class="menu-button">
+                📜
+                <span>History</span>
+            </button>
+
+
+        </div>
+
+
+
+
+        <!-- Start Game - bottom-right -->
+        <button id="startGameButton" class="start-game-button">
+            ▶ START GAME
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- PROFILE PAGE -->
+    <!-- ============================= -->
+
+
+    <div id="profileScreen" class="screen">
+
+
+        <div class="page-header">
+            <button id="profileBackButton" class="back-button">
+                ←
+            </button>
+
+
+            <h2>PROFILE</h2>
+        </div>
+
+
+        <div class="profile-card">
+
+
+            <div class="large-profile-icon">
+                👤
+            </div>
+
+
+            <h2 id="profilePageName">
+                Player
+            </h2>
+
+
+            <p id="profilePageId">
+                ID: 100001
+            </p>
+
+
+            <p id="profilePageLevel">
+                Level 1
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GUN SHOP / CHANGE -->
+    <!-- ============================= -->
+
+
+    <div id="gunScreen" class="screen">
+
+
+        <div class="page-header">
+
+
+            <button id="gunBackButton" class="back-button">
+                ←
+            </button>
+
+
+            <h2>GUN SHOP</h2>
+
+
+        </div>
+
+
+
+
+        <div class="gun-list">
+
+
+            <div class="gun-card">
+
+
+                <div class="gun-image">
+                    🔫
+                </div>
+
+
+                <h3>Free Gun</h3>
+
+
+                <p>15 Bullets Loaded</p>
+
+
+                <button class="select-gun-button">
+                    SELECT
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="gun-card locked">
+
+
+                <div class="gun-image">
+                    🔫
+                </div>
+
+
+                <h3>Gun 2</h3>
+
+
+                <p>Buy New Gun</p>
+
+
+                <button class="buy-gun-button">
+                    BUY
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- Bullet purchase section -->
+
+
+        <div class="bullet-shop">
+
+
+            <h3>BUY BULLETS</h3>
+
+
+            <button class="buy-bullet-button">
+                +15 BULLETS
+            </button>
+
+
+            <button class="buy-bullet-button">
+                +30 BULLETS
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOTER SHOP / CHANGE -->
+    <!-- ============================= -->
+
+
+    <div id="shooterScreen" class="screen">
+
+
+        <div class="page-header">
+
+
+            <button id="shooterBackButton" class="back-button">
+                ←
+            </button>
+
+
+            <h2>SHOOTER SHOP</h2>
+
+
+        </div>
+
+
+
+
+        <div class="shooter-list">
+
+
+            <div class="shooter-card">
+
+
+                <div class="shooter-image">
+                    🧑
+                </div>
+
+
+                <h3>Free Shooter</h3>
+
+
+                <button class="select-shooter-button">
+                    SELECT
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="shooter-card locked">
+
+
+                <div class="shooter-image">
+                    🧑
+                </div>
+
+
+                <h3>Shooter 2</h3>
+
+
+                <button class="buy-shooter-button">
+                    BUY
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY -->
+    <!-- ============================= -->
+
+
+    <div id="historyScreen" class="screen">
+
+
+        <div class="page-header">
+
+
+            <button id="historyBackButton" class="back-button">
+                ←
+            </button>
+
+
+            <h2>GAME HISTORY</h2>
+
+
+        </div>
+
+
+        <div id="historyList">
+
+
+            <!-- Maximum 3 game records JavaScript से यहाँ आएँगे -->
+
+
+            <p class="no-history">
+                No Game History
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SETTINGS PAGE -->
+    <!-- ============================= -->
+
+
+    <div id="settingsScreen" class="screen">
+
+
+        <div class="page-header">
+
+
+            <button id="settingsBackButton" class="back-button">
+                ←
+            </button>
+
+
+            <h2>SETTINGS</h2>
+
+
+        </div>
+
+
+
+
+        <div class="settings-container">
+
+
+            <!-- Exit to Lobby -->
+            <button id="settingsExitButton" class="settings-option">
+                <span>🚪</span>
+                <span>Exit</span>
+            </button>
+
+
+
+
+            <!-- Game Policy -->
+            <div class="policy-box">
+
+
+                <h3>Game Policy</h3>
+
+
+                <p>
+                    This is an offline shooting game.
+                    Play fairly and enjoy the game.
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- START GAME PAGE -->
+    <!-- ============================= -->
+
+
+    <div id="gameScreen" class="screen">
+
+
+        <!-- Crop / Field Background -->
+
+
+        <div class="game-background">
+
+
+            <div class="crop-field">
+
+
+                <div class="crop-row"></div>
+                <div class="crop-row"></div>
+                <div class="crop-row"></div>
+                <div class="crop-row"></div>
+                <div class="crop-row"></div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- TOP UI -->
+        <!-- ============================= -->
+
+
+        <div class="game-top-bar">
+
+
+            <!-- Timer -->
+
+
+            <div class="timer-box">
+
+
+                <span>TIME</span>
+
+
+                <strong id="gameTimer">
+                    02:00
+                </strong>
+
+
+            </div>
+
+
+
+
+            <!-- Lives -->
+
+
+            <div class="lives-box">
+
+
+                <span>LIVES</span>
+
+
+                <div id="livesDisplay">
+
+
+                    <span class="life">❤️</span>
+                    <span class="life">❤️</span>
+                    <span class="life">❤️</span>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- Bullets -->
+
+
+            <div class="bullet-box">
+
+
+                <span>🔫</span>
+
+
+                <strong id="bulletCount">
+                    15
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- GAME SETTINGS -->
+        <!-- ============================= -->
+
+
+        <button id="gameSettingsButton"
+                class="game-settings-button">
+
+
+            ⚙️
+
+
+        </button>
+
+
+
+
+        <!-- ============================= -->
+        <!-- DOGS -->
+        <!-- ============================= -->
+
+
+        <div id="dogArea" class="animal-area">
+
+
+            <div class="dog">🐕</div>
+            <div class="dog">🐕</div>
+            <div class="dog">🐕</div>
+            <div class="dog">🐕</div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- HENS -->
+        <!-- ============================= -->
+
+
+        <div id="henArea" class="animal-area">
+
+
+            <div class="hen">🐔</div>
+            <div class="hen">🐔</div>
+            <div class="hen">🐔</div>
+            <div class="hen">🐔</div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- FOX SPAWN AREA -->
+        <!-- ============================= -->
+
+
+        <div id="foxArea" class="fox-area">
+
+
+            <div class="fox hidden">
+                🦊
+            </div>
+
+
+            <div class="fox hidden">
+                🦊
+            </div>
+
+
+            <div class="fox hidden">
+                🦊
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- SHOOTER TOWER -->
+        <!-- ============================= -->
+
+
+        <div id="shooterTower"
+             class="shooter-tower">
+
+
+            <div class="tower">
+
+
+                <div class="shooter-character">
+
+
+                    <div class="shooter-head">
+                        🙂
+                    </div>
+
+
+                    <div class="shooter-body">
+                        🧑
+                    </div>
+
+
+                    <div class="shooter-gun">
+                        🔫
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- AIM / SCOPE -->
+        <!-- ============================= -->
+
+
+        <div id="scope"
+             class="scope hidden">
+
+
+            <div class="scope-circle">
+
+
+                <div class="scope-cross-horizontal"></div>
+
+
+                <div class="scope-cross-vertical"></div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- GAME CONTROLS -->
+        <!-- ============================= -->
+
+
+        <div class="game-controls">
+
+
+            <!-- Scope -->
+
+
+            <button id="scopeButton"
+                    class="game-control-button">
+
+
+                🔭
+                <span>SCOPE</span>
+
+
+            </button>
+
+
+
+
+            <!-- Shoot -->
+
+
+            <button id="shootButton"
+                    class="shoot-button">
+
+
+                🔫
+                <span>SHOOT</span>
+
+
+            </button>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- GAME SETTINGS MENU -->
+        <!-- ============================= -->
+
+
+        <div id="gameSettingsMenu"
+             class="game-settings-menu hidden">
+
+
+            <div class="game-settings-box">
+
+
+                <h2>GAME SETTINGS</h2>
+
+
+                <button id="gameExitButton"
+                        class="exit-game-button">
+
+
+                    🚪 EXIT GAME
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- COMBO DISPLAY -->
+        <!-- ============================= -->
+
+
+        <div id="comboDisplay"
+             class="combo-display hidden">
+
+
+            <strong id="comboText">
+                2 HIT COMBO!
+            </strong>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- COIN DISPLAY -->
+        <!-- ============================= -->
+
+
+        <div id="gameCoinDisplay"
+             class="game-coin-display">
+
+
+            🪙
+            <span id="gameCoins">
+                0
+            </span>
+
+
+        </div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- GAME MESSAGE -->
+        <!-- ============================= -->
+
+
+        <div id="gameMessage"
+             class="game-message hidden">
+
+
+            <span id="gameMessageText"></span>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- WIN SCREEN -->
+    <!-- ============================= -->
+
+
+    <div id="winScreen" class="screen">
+
+
+        <div class="result-box">
+
+
+            <div class="result-icon">
+                🏆
+            </div>
+
+
+            <h1>YOU WIN!</h1>
+
+
+            <p>
+                All 3 Foxes Defeated!
+            </p>
+
+
+
+
+            <div class="reward-box">
+
+
+                <span>Coins Earned</span>
+
+
+                <strong id="winCoins">
+                    +450 🪙
+                </strong>
+
+
+            </div>
+
+
+
+
+            <button id="winLobbyButton"
+                    class="result-button">
+
+
+                BACK TO LOBBY
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- DEAD SCREEN -->
+    <!-- ============================= -->
+
+
+    <div id="deadScreen" class="screen">
+
+
+        <div class="result-box dead-box">
+
+
+            <div class="result-icon">
+                💀
+            </div>
+
+
+            <h1>DEAD</h1>
+
+
+            <p>
+                Game Over
+            </p>
+
+
+
+
+            <div class="result-stats">
+
+
+                <p>
+                    Foxes Defeated:
+                    <strong id="deadFoxes">
+                        0
+                    </strong>
+                </p>
+
+
+                <p>
+                    Coins Earned:
+                    <strong id="deadCoins">
+                        0
+                    </strong>
+                </p>
+
+
+            </div>
+
+
+
+
+            <button id="deadLobbyButton"
+                    class="result-button">
+
+
+                BACK TO LOBBY
+
+
+            </button>
+
+
+
+
+            <button id="restartGameButton"
+                    class="result-button">
+
+
+                🔄 PLAY AGAIN
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GENERAL POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="gamePopup"
+         class="popup hidden">
+
+
+        <div class="popup-box">
+
+
+            <h2 id="popupTitle">
+                Message
+            </h2>
+
+
+            <p id="popupMessage">
+                Game message
+            </p>
+
+
+            <button id="popupCloseButton"
+                    class="popup-button">
+
+
+                OK
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- AUDIO ELEMENTS -->
+    <!-- ============================= -->
+
+
+    <!-- Lobby Sound -->
+    <audio id="lobbySound"
+           loop
+           preload="auto">
+
+
+        <source src="assets/sounds/lobby.mp3"
+                type="audio/mpeg">
+
+
+    </audio>
+
+
+
+
+    <!-- Game Background Sound -->
+    <audio id="gameSound"
+           loop
+           preload="auto">
+
+
+        <source src="assets/sounds/game.mp3"
+                type="audio/mpeg">
+
+
+    </audio>
+
+
+
+
+    <!-- Gun Sound -->
+    <audio id="gunSound"
+           preload="auto">
+
+
+        <source src="assets/sounds/gun.mp3"
+                type="audio/mpeg">
+
+
+    </audio>
+
+
+
+
+    <!-- Fox Sound -->
+    <audio id="foxSound"
+           preload="auto">
+
+
+        <source src="assets/sounds/fox.mp3"
+                type="audio/mpeg">
+
+
+    </audio>
+
+
+
+
+
+
+       <!-- ============================= -->
+    <!-- EXTRA LOBBY CONTROLS -->
+    <!-- ============================= -->
+
+
+    <div id="lobbyExtraControls" class="lobby-extra-controls">
+
+
+        <!-- Current Gun -->
+        <div class="current-item-card">
+
+
+            <div class="item-icon">
+                🔫
+            </div>
+
+
+            <div class="item-details">
+                <span class="item-label">CURRENT GUN</span>
+                <strong id="currentGunName">
+                    Free Gun
+                </strong>
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- Current Shooter -->
+        <div class="current-item-card">
+
+
+            <div class="item-icon">
+                🧑
+            </div>
+
+
+            <div class="item-details">
+                <span class="item-label">CURRENT SHOOTER</span>
+                <strong id="currentShooterName">
+                    Free Shooter
+                </strong>
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GUN PURCHASE POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="gunPurchasePopup"
+         class="shop-popup hidden">
+
+
+        <div class="shop-popup-box">
+
+
+            <button id="closeGunPurchase"
+                    class="close-popup-button">
+                ✕
+            </button>
+
+
+            <div class="shop-item-icon">
+                🔫
+            </div>
+
+
+            <h2>BUY GUN</h2>
+
+
+            <p id="selectedGunName">
+                Gun 2
+            </p>
+
+
+            <div class="shop-price">
+
+
+                <span>PRICE</span>
+
+
+                <strong id="selectedGunPrice">
+                    500 🪙
+                </strong>
+
+
+            </div>
+
+
+            <button id="confirmGunPurchase"
+                    class="confirm-buy-button">
+
+
+                BUY NOW
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- BULLET PURCHASE POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="bulletPurchasePopup"
+         class="shop-popup hidden">
+
+
+        <div class="shop-popup-box">
+
+
+            <button id="closeBulletPurchase"
+                    class="close-popup-button">
+                ✕
+            </button>
+
+
+            <div class="shop-item-icon">
+                🔫
+            </div>
+
+
+            <h2>BUY BULLETS</h2>
+
+
+            <p>
+                Select Bullet Pack
+            </p>
+
+
+
+
+            <div class="bullet-pack-list">
+
+
+                <button class="bullet-pack"
+                        data-bullets="15"
+                        data-price="50">
+
+
+                    <span>15 BULLETS</span>
+                    <strong>50 🪙</strong>
+
+
+                </button>
+
+
+
+
+                <button class="bullet-pack"
+                        data-bullets="30"
+                        data-price="100">
+
+
+                    <span>30 BULLETS</span>
+                    <strong>100 🪙</strong>
+
+
+                </button>
+
+
+
+
+                <button class="bullet-pack"
+                        data-bullets="60"
+                        data-price="180">
+
+
+                    <span>60 BULLETS</span>
+                    <strong>180 🪙</strong>
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOTER PURCHASE POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="shooterPurchasePopup"
+         class="shop-popup hidden">
+
+
+        <div class="shop-popup-box">
+
+
+            <button id="closeShooterPurchase"
+                    class="close-popup-button">
+                ✕
+            </button>
+
+
+            <div class="shop-item-icon">
+                🧑
+            </div>
+
+
+            <h2>BUY SHOOTER</h2>
+
+
+            <p id="selectedShooterName">
+                Shooter 2
+            </p>
+
+
+            <div class="shop-price">
+
+
+                <span>PRICE</span>
+
+
+                <strong id="selectedShooterPrice">
+                    1500 🪙
+                </strong>
+
+
+            </div>
+
+
+            <button id="confirmShooterPurchase"
+                    class="confirm-buy-button">
+
+
+                BUY NOW
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COIN INFORMATION -->
+    <!-- ============================= -->
+
+
+    <div id="coinInfoPopup"
+         class="shop-popup hidden">
+
+
+        <div class="shop-popup-box">
+
+
+            <button id="closeCoinInfo"
+                    class="close-popup-button">
+                ✕
+            </button>
+
+
+            <div class="shop-item-icon">
+                🪙
+            </div>
+
+
+            <h2>YOUR COINS</h2>
+
+
+            <div class="large-coin-count">
+
+
+                <span id="coinInfoAmount">
+                    0
+                </span>
+
+
+                <span>🪙</span>
+
+
+            </div>
+
+
+            <p>
+                Coins earned from completed games
+                are automatically saved.
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY DETAILS -->
+    <!-- ============================= -->
+
+
+    <div id="historyDetailsPopup"
+         class="shop-popup hidden">
+
+
+        <div class="shop-popup-box">
+
+
+            <button id="closeHistoryDetails"
+                    class="close-popup-button">
+                ✕
+            </button>
+
+
+            <h2>GAME DETAILS</h2>
+
+
+            <div class="history-detail-row">
+
+
+                <span>RESULT</span>
+
+
+                <strong id="historyResult">
+                    WIN
+                </strong>
+
+
+            </div>
+
+
+            <div class="history-detail-row">
+
+
+                <span>FOXES DEFEATED</span>
+
+
+                <strong id="historyFoxes">
+                    3
+                </strong>
+
+
+            </div>
+
+
+            <div class="history-detail-row">
+
+
+                <span>COINS EARNED</span>
+
+
+                <strong id="historyCoins">
+                    450 🪙
+                </strong>
+
+
+            </div>
+
+
+            <div class="history-detail-row">
+
+
+                <span>COMBO</span>
+
+
+                <strong id="historyCombo">
+                    3 HIT
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME OBJECT AREA -->
+    <!-- ============================= -->
+
+
+    <div id="gameObjects">
+
+
+        <!-- Fox 1 -->
+        <button id="fox1"
+                class="game-fox hidden"
+                data-fox="1"
+                aria-label="Fox 1">
+
+
+            🦊
+
+
+        </button>
+
+
+
+
+        <!-- Fox 2 -->
+        <button id="fox2"
+                class="game-fox hidden"
+                data-fox="2"
+                aria-label="Fox 2">
+
+
+            🦊
+
+
+        </button>
+
+
+
+
+        <!-- Fox 3 -->
+        <button id="fox3"
+                class="game-fox hidden"
+                data-fox="3"
+                aria-label="Fox 3">
+
+
+            🦊
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- ANIMAL STATUS AREA -->
+    <!-- ============================= -->
+
+
+    <div id="animalStatus">
+
+
+        <div class="animal-counter">
+
+
+            <span>🐔 HENS</span>
+
+
+            <strong id="henCount">
+                7
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="animal-counter">
+
+
+            <span>🐕 DOGS</span>
+
+
+            <strong id="dogCount">
+                6
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOT STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="shotStatus"
+         class="shot-status">
+
+
+        <span>SHOTS</span>
+
+
+        <strong id="totalShots">
+            0
+        </strong>
+
+
+        <span> | MISSES </span>
+
+
+        <strong id="missedShots">
+            0
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COMBO STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="comboStatus"
+         class="combo-status">
+
+
+        <span id="comboCount">
+            0
+        </span>
+
+
+        <span>
+            HIT COMBO
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- REWARD STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="rewardStatus"
+         class="reward-status hidden">
+
+
+        <span>
+            +150 🪙
+        </span>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- GAME INFORMATION PANEL -->
+    <!-- ============================= -->
+
+
+    <div id="gameInfoPanel" class="game-info-panel">
+
+
+        <div class="info-item">
+            <span class="info-label">FOXES</span>
+            <strong id="foxesDefeated">0 / 3</strong>
+        </div>
+
+
+        <div class="info-item">
+            <span class="info-label">COINS</span>
+            <strong id="currentGameCoins">0 🪙</strong>
+        </div>
+
+
+        <div class="info-item">
+            <span class="info-label">BULLETS</span>
+            <strong id="currentBullets">15</strong>
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOTER STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="shooterStatus"
+         class="shooter-status">
+
+
+        <div class="shooter-status-icon">
+            🧑
+        </div>
+
+
+        <div class="shooter-status-details">
+
+
+            <span class="status-title">
+                SHOOTER
+            </span>
+
+
+            <span id="shooterStatusText">
+                READY
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- TOWER AREA -->
+    <!-- ============================= -->
+
+
+    <div id="towerArea"
+         class="tower-area">
+
+
+        <div class="tower-platform">
+
+
+            <div class="tower-base"></div>
+
+
+            <div class="tower-upper">
+
+
+                <div class="tower-railing"></div>
+
+
+                <div class="tower-shooter">
+
+
+                    <div class="shooter-head">
+                        🧑
+                    </div>
+
+
+                    <div class="shooter-body">
+                        👕
+                    </div>
+
+
+                    <div class="shooter-weapon">
+                        🔫
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- CROP FIELD -->
+    <!-- ============================= -->
+
+
+    <div id="mainCropField"
+         class="main-crop-field">
+
+
+        <div class="crop-decoration crop-1">🌱</div>
+        <div class="crop-decoration crop-2">🌱</div>
+        <div class="crop-decoration crop-3">🌱</div>
+        <div class="crop-decoration crop-4">🌱</div>
+        <div class="crop-decoration crop-5">🌱</div>
+        <div class="crop-decoration crop-6">🌱</div>
+        <div class="crop-decoration crop-7">🌱</div>
+        <div class="crop-decoration crop-8">🌱</div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HEN OBJECTS -->
+    <!-- ============================= -->
+
+
+    <div id="henObjects"
+         class="hen-objects">
+
+
+        <div id="hen1"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen2"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen3"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen4"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen5"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen6"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+        <div id="hen7"
+             class="field-animal hen-object"
+             data-animal="hen">
+            🐔
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- DOG OBJECTS -->
+    <!-- ============================= -->
+
+
+    <div id="dogObjects"
+         class="dog-objects">
+
+
+        <div id="dog1"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+        <div id="dog2"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+        <div id="dog3"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+        <div id="dog4"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+        <div id="dog5"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+        <div id="dog6"
+             class="field-animal dog-object"
+             data-animal="dog">
+            🐕
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOX OBJECTS -->
+    <!-- ============================= -->
+
+
+    <div id="foxObjects"
+         class="fox-objects">
+
+
+        <button id="foxTarget1"
+                class="fox-target hidden"
+                data-fox-id="1"
+                aria-label="Fox target 1">
+            🦊
+        </button>
+
+
+        <button id="foxTarget2"
+                class="fox-target hidden"
+                data-fox-id="2"
+                aria-label="Fox target 2">
+            🦊
+        </button>
+
+
+        <button id="foxTarget3"
+                class="fox-target hidden"
+                data-fox-id="3"
+                aria-label="Fox target 3">
+            🦊
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- AIM INDICATOR -->
+    <!-- ============================= -->
+
+
+    <div id="aimIndicator"
+         class="aim-indicator hidden">
+
+
+        <div class="aim-ring">
+
+
+            <div class="aim-line horizontal"></div>
+
+
+            <div class="aim-line vertical"></div>
+
+
+            <div class="aim-dot"></div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HIT EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="hitEffect"
+         class="hit-effect hidden">
+
+
+        <span>✓</span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- MISS EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="missEffect"
+         class="miss-effect hidden">
+
+
+        <span>MISS!</span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COIN REWARD EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="coinRewardEffect"
+         class="coin-reward-effect hidden">
+
+
+        <span id="rewardAmount">
+            +150 🪙
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COMBO POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="comboPopup"
+         class="combo-popup hidden">
+
+
+        <div class="combo-number"
+             id="comboNumber">
+            2
+        </div>
+
+
+        <div class="combo-label">
+            HIT COMBO!
+        </div>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- BULLET INFORMATION -->
+    <!-- ============================= -->
+
+
+    <div id="bulletInformation"
+         class="bullet-information">
+
+
+        <div class="bullet-icon">
+            🔫
+        </div>
+
+
+        <div class="bullet-details">
+
+
+            <span class="bullet-label">
+                BULLETS
+            </span>
+
+
+            <strong id="bulletDisplay">
+                15 / 15
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SCOPE OVERLAY -->
+    <!-- ============================= -->
+
+
+    <div id="scopeOverlay"
+         class="scope-overlay hidden">
+
+
+        <div class="scope-frame">
+
+
+            <div class="scope-crosshair">
+
+
+                <span class="scope-horizontal"></span>
+
+
+                <span class="scope-vertical"></span>
+
+
+                <span class="scope-centre"></span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOT BUTTON -->
+    <!-- ============================= -->
+
+
+    <button id="mainShootButton"
+            class="main-shoot-button"
+            type="button">
+
+
+        <span class="shoot-icon">
+            🔫
+        </span>
+
+
+        <span class="shoot-label">
+            SHOOT
+        </span>
+
+
+    </button>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SCOPE BUTTON -->
+    <!-- ============================= -->
+
+
+    <button id="mainScopeButton"
+            class="main-scope-button"
+            type="button">
+
+
+        <span class="scope-icon">
+            🔭
+        </span>
+
+
+        <span class="scope-label">
+            SCOPE
+        </span>
+
+
+    </button>
+
+
+
+
+    <!-- ============================= -->
+    <!-- EXIT CONFIRMATION -->
+    <!-- ============================= -->
+
+
+    <div id="exitConfirmPopup"
+         class="popup-overlay hidden">
+
+
+        <div class="confirm-box">
+
+
+            <h2>
+                EXIT GAME?
+            </h2>
+
+
+            <p>
+                Your current game will end.
+            </p>
+
+
+            <div class="confirm-buttons">
+
+
+                <button id="confirmExitButton"
+                        class="confirm-yes-button"
+                        type="button">
+
+
+                    YES, EXIT
+
+
+                </button>
+
+
+                <button id="cancelExitButton"
+                        class="confirm-no-button"
+                        type="button">
+
+
+                    CANCEL
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME PAUSE OVERLAY -->
+    <!-- ============================= -->
+
+
+    <div id="pauseOverlay"
+         class="pause-overlay hidden">
+
+
+        <div class="pause-box">
+
+
+            <div class="pause-icon">
+                ⏸️
+            </div>
+
+
+            <h2>
+                GAME PAUSED
+            </h2>
+
+
+            <button id="resumeButton"
+                    class="resume-button"
+                    type="button">
+
+
+                ▶ RESUME
+
+
+            </button>
+
+
+            <button id="pauseExitButton"
+                    class="pause-exit-button"
+                    type="button">
+
+
+                🚪 EXIT
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME RESULT DATA -->
+    <!-- ============================= -->
+
+
+    <div id="resultData"
+         class="result-data hidden">
+
+
+        <span id="resultType">
+            NONE
+        </span>
+
+
+        <span id="resultFoxes">
+            0
+        </span>
+
+
+        <span id="resultCoins">
+            0
+        </span>
+
+
+        <span id="resultCombo">
+            0
+        </span>
+
+
+        <span id="resultTime">
+            00:00
+        </span>
+
+
+        <span id="resultMisses">
+            0
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- WIN STATISTICS -->
+    <!-- ============================= -->
+
+
+    <div id="winStatistics"
+         class="result-statistics hidden">
+
+
+        <div class="stat-row">
+
+
+            <span>Foxes Defeated</span>
+
+
+            <strong id="winFoxCount">
+                3 / 3
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Best Combo</span>
+
+
+            <strong id="winComboCount">
+                3 HIT
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Shots Fired</span>
+
+
+            <strong id="winShotsCount">
+                0
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Missed Shots</span>
+
+
+            <strong id="winMissCount">
+                0
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Time Remaining</span>
+
+
+            <strong id="winTimeRemaining">
+                02:00
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- DEAD STATISTICS -->
+    <!-- ============================= -->
+
+
+    <div id="deadStatistics"
+         class="result-statistics hidden">
+
+
+        <div class="stat-row">
+
+
+            <span>Foxes Defeated</span>
+
+
+            <strong id="deadFoxCount">
+                0 / 3
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Lives Remaining</span>
+
+
+            <strong id="deadLivesCount">
+                0 / 3
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Shots Fired</span>
+
+
+            <strong id="deadShotsCount">
+                0
+            </strong>
+
+
+        </div>
+
+
+        <div class="stat-row">
+
+
+            <span>Missed Shots</span>
+
+
+            <strong id="deadMissCount">
+                0
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY TEMPLATE -->
+    <!-- ============================= -->
+
+
+    <template id="historyTemplate">
+
+
+        <div class="history-card">
+
+
+            <div class="history-card-header">
+
+
+                <strong class="history-game-number">
+                    GAME
+                </strong>
+
+
+                <span class="history-date">
+                    --
+                </span>
+
+
+            </div>
+
+
+
+
+            <div class="history-result">
+
+
+                <span class="history-result-label">
+                    RESULT
+                </span>
+
+
+                <strong class="history-result-value">
+                    WIN
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="history-card-stats">
+
+
+                <div>
+                    <span>FOXES</span>
+                    <strong class="history-foxes">0 / 3</strong>
+                </div>
+
+
+                <div>
+                    <span>COINS</span>
+                    <strong class="history-coins">0 🪙</strong>
+                </div>
+
+
+                <div>
+                    <span>COMBO</span>
+                    <strong class="history-combo">0</strong>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </template>
+
+
+
+
+    <!-- ============================= -->
+    <!-- EMPTY HISTORY -->
+    <!-- ============================= -->
+
+
+    <div id="emptyHistoryMessage"
+         class="empty-history-message hidden">
+
+
+        <div class="empty-history-icon">
+            📜
+        </div>
+
+
+        <h3>
+            No Games Played
+        </h3>
+
+
+        <p>
+            Your last 3 games will appear here.
+        </p>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- LOBBY PROFILE DATA -->
+    <!-- ============================= -->
+
+
+    <div id="profileData" class="profile-data hidden">
+
+
+        <span id="savedPlayerName">Player</span>
+
+
+        <span id="savedPlayerId">100001</span>
+
+
+        <span id="savedPlayerLevel">1</span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COIN WALLET -->
+    <!-- ============================= -->
+
+
+    <div id="coinWallet" class="coin-wallet">
+
+
+        <div class="wallet-icon">
+            🪙
+        </div>
+
+
+        <div class="wallet-details">
+
+
+            <span class="wallet-title">
+                COINS
+            </span>
+
+
+            <strong id="walletCoins">
+                0
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GUN INVENTORY -->
+    <!-- ============================= -->
+
+
+    <div id="gunInventory"
+         class="inventory-panel hidden">
+
+
+        <div class="inventory-header">
+
+
+            <h2>MY GUNS</h2>
+
+
+            <button id="closeGunInventory"
+                    class="close-button"
+                    type="button">
+                ✕
+            </button>
+
+
+        </div>
+
+
+
+
+        <div class="inventory-grid">
+
+
+            <div class="inventory-item selected"
+                 data-gun-id="free-gun">
+
+
+                <div class="inventory-item-image">
+                    🔫
+                </div>
+
+
+                <h3>Free Gun</h3>
+
+
+                <p>
+                    15 Bullets
+                </p>
+
+
+                <button class="equip-gun-button"
+                        data-gun="free-gun"
+                        type="button">
+
+
+                    EQUIPPED
+
+
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="inventory-item locked"
+                 data-gun-id="gun-2">
+
+
+                <div class="inventory-item-image">
+                    🔫
+                </div>
+
+
+                <h3>Gun 2</h3>
+
+
+                <p>
+                    Locked
+                </p>
+
+
+                <button class="equip-gun-button"
+                        data-gun="gun-2"
+                        type="button">
+
+
+                    LOCKED
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOTER INVENTORY -->
+    <!-- ============================= -->
+
+
+    <div id="shooterInventory"
+         class="inventory-panel hidden">
+
+
+        <div class="inventory-header">
+
+
+            <h2>MY SHOOTERS</h2>
+
+
+            <button id="closeShooterInventory"
+                    class="close-button"
+                    type="button">
+                ✕
+            </button>
+
+
+        </div>
+
+
+
+
+        <div class="inventory-grid">
+
+
+            <div class="inventory-item selected"
+                 data-shooter-id="free-shooter">
+
+
+                <div class="inventory-item-image">
+                    🧑
+                </div>
+
+
+                <h3>Free Shooter</h3>
+
+
+                <p>
+                    Default Shooter
+                </p>
+
+
+                <button class="equip-shooter-button"
+                        data-shooter="free-shooter"
+                        type="button">
+
+
+                    EQUIPPED
+
+
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="inventory-item locked"
+                 data-shooter-id="shooter-2">
+
+
+                <div class="inventory-item-image">
+                    🧑
+                </div>
+
+
+                <h3>Shooter 2</h3>
+
+
+                <p>
+                    Locked
+                </p>
+
+
+                <button class="equip-shooter-button"
+                        data-shooter="shooter-2"
+                        type="button">
+
+
+                    LOCKED
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- BULLET WALLET -->
+    <!-- ============================= -->
+
+
+    <div id="bulletWallet"
+         class="bullet-wallet">
+
+
+        <div class="bullet-wallet-icon">
+            🔫
+        </div>
+
+
+        <div class="bullet-wallet-details">
+
+
+            <span>
+                AVAILABLE BULLETS
+            </span>
+
+
+            <strong id="savedBulletCount">
+                15
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOP NOTIFICATION -->
+    <!-- ============================= -->
+
+
+    <div id="shopNotification"
+         class="shop-notification hidden">
+
+
+        <span id="shopNotificationIcon">
+            ✓
+        </span>
+
+
+        <span id="shopNotificationText">
+            Purchase successful
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COIN EARN NOTIFICATION -->
+    <!-- ============================= -->
+
+
+    <div id="coinEarnNotification"
+         class="coin-notification hidden">
+
+
+        <span class="coin-notification-icon">
+            🪙
+        </span>
+
+
+        <strong id="coinEarnAmount">
+            +150
+        </strong>
+
+
+        <span>
+            COINS
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COMBO REWARD -->
+    <!-- ============================= -->
+
+
+    <div id="comboRewardNotification"
+         class="combo-reward-notification hidden">
+
+
+        <span id="comboRewardTitle">
+            3 HIT COMBO!
+        </span>
+
+
+        <strong id="comboRewardCoins">
+            +250 🪙
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME START COUNTDOWN -->
+    <!-- ============================= -->
+
+
+    <div id="startCountdown"
+         class="start-countdown hidden">
+
+
+        <div id="countdownNumber">
+            3
+        </div>
+
+
+        <p>
+            GET READY!
+        </p>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME READY MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="gameReadyMessage"
+         class="game-ready-message hidden">
+
+
+        <h2>
+            GET READY!
+        </h2>
+
+
+        <p>
+            Protect the hens and dogs.
+        </p>
+
+
+        <p>
+            Defeat all 3 foxes.
+        </p>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOX WARNING -->
+    <!-- ============================= -->
+
+
+    <div id="foxWarning"
+         class="fox-warning hidden">
+
+
+        <span class="warning-icon">
+            ⚠️
+        </span>
+
+
+        <span id="foxWarningText">
+            FOX APPROACHING!
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOX SPAWN CONTAINER -->
+    <!-- ============================= -->
+
+
+    <div id="foxSpawnContainer"
+         class="fox-spawn-container">
+
+
+        <button id="spawnFox1"
+                class="spawned-fox hidden"
+                type="button"
+                data-fox="1"
+                aria-label="Fox">
+
+
+            <span class="fox-body">🦊</span>
+
+
+        </button>
+
+
+
+
+        <button id="spawnFox2"
+                class="spawned-fox hidden"
+                type="button"
+                data-fox="2"
+                aria-label="Fox">
+
+
+            <span class="fox-body">🦊</span>
+
+
+        </button>
+
+
+
+
+        <button id="spawnFox3"
+                class="spawned-fox hidden"
+                type="button"
+                data-fox="3"
+                aria-label="Fox">
+
+
+            <span class="fox-body">🦊</span>
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- ANIMAL PROTECTION AREA -->
+    <!-- ============================= -->
+
+
+    <div id="protectedAnimals"
+         class="protected-animals">
+
+
+        <!-- HENS -->
+
+
+        <div id="fieldHen1"
+             class="protected-animal hen"
+             data-animal-type="hen"
+             data-animal-id="1">
+
+
+            🐔
+
+
+        </div>
+
+
+
+
+        <div id="fieldHen2"
+             class="protected-animal hen"
+             data-animal-type="hen"
+             data-animal-id="2">
+
+
+            🐔
+
+
+        </div>
+
+
+
+
+        <div id="fieldHen3"
+             class="protected-animal hen"
+             data-animal-type="hen"
+             data-animal-id="3">
+
+
+            🐔
+
+
+        </div>
+
+
+
+
+        <div id="fieldHen4"
+             class="protected-animal hen"
+             data-animal-type="hen"
+             data-animal-id="4">
+
+
+            🐔
+
+
+        </div>
+
+
+
+
+        <!-- DOGS -->
+
+
+        <div id="fieldDog1"
+             class="protected-animal dog"
+             data-animal-type="dog"
+             data-animal-id="1">
+
+
+            🐕
+
+
+        </div>
+
+
+
+
+        <div id="fieldDog2"
+             class="protected-animal dog"
+             data-animal-type="dog"
+             data-animal-id="2">
+
+
+            🐕
+
+
+        </div>
+
+
+
+
+        <div id="fieldDog3"
+             class="protected-animal dog"
+             data-animal-type="dog"
+             data-animal-id="3">
+
+
+            🐕
+
+
+        </div>
+
+
+
+
+        <div id="fieldDog4"
+             class="protected-animal dog"
+             data-animal-type="dog"
+             data-animal-id="4">
+
+
+            🐕
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LIFE DISPLAY -->
+    <!-- ============================= -->
+
+
+    <div id="lifeDisplayPanel"
+         class="life-display-panel">
+
+
+        <span class="life-title">
+            LIVES
+        </span>
+
+
+        <div class="life-icons">
+
+
+            <span id="lifeOne"
+                  class="life-icon active">
+                ❤️
+            </span>
+
+
+            <span id="lifeTwo"
+                  class="life-icon active">
+                ❤️
+            </span>
+
+
+            <span id="lifeThree"
+                  class="life-icon active">
+                ❤️
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- TIMER DISPLAY -->
+    <!-- ============================= -->
+
+
+    <div id="mainTimerPanel"
+         class="main-timer-panel">
+
+
+        <span class="timer-label">
+            TIME
+        </span>
+
+
+        <strong id="mainGameTimer">
+            02:00
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOT COUNTER -->
+    <!-- ============================= -->
+
+
+    <div id="shotCounterPanel"
+         class="shot-counter-panel">
+
+
+        <div class="shot-counter-icon">
+            🔫
+        </div>
+
+
+        <div class="shot-counter-info">
+
+
+            <span>
+                AMMO
+            </span>
+
+
+            <strong id="mainAmmoCount">
+                15
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- CROSSHAIR -->
+    <!-- ============================= -->
+
+
+    <div id="crosshair"
+         class="crosshair hidden">
+
+
+        <div class="crosshair-circle"></div>
+
+
+        <div class="crosshair-horizontal"></div>
+
+
+        <div class="crosshair-vertical"></div>
+
+
+        <div class="crosshair-point"></div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOOT EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="shootEffect"
+         class="shoot-effect hidden">
+
+
+        <div class="muzzle-flash">
+            ✦
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HIT EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="foxHitEffect"
+         class="fox-hit-effect hidden">
+
+
+        <div class="hit-mark">
+            ✓
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- MISS EFFECT -->
+    <!-- ============================= -->
+
+
+    <div id="shotMissEffect"
+         class="shot-miss-effect hidden">
+
+
+        <span>
+            MISS
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOX ESCAPED -->
+    <!-- ============================= -->
+
+
+    <div id="foxEscapedMessage"
+         class="fox-escaped-message hidden">
+
+
+        <span>
+            🦊 FOX ESCAPED!
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- ANIMAL LOST MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="animalLostMessage"
+         class="animal-lost-message hidden">
+
+
+        <span id="lostAnimalIcon">
+            🐔
+        </span>
+
+
+        <span id="lostAnimalText">
+            ANIMAL LOST!
+        </span>
+
+
+        <strong id="lostLifeText">
+            -1 LIFE
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- BULLET EMPTY -->
+    <!-- ============================= -->
+
+
+    <div id="outOfBulletsMessage"
+         class="out-of-bullets hidden">
+
+
+        <span>
+            🔫
+        </span>
+
+
+        <strong>
+            OUT OF BULLETS
+        </strong>
+
+
+        <small>
+            Buy bullets from the lobby.
+        </small>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME PAUSED -->
+    <!-- ============================= -->
+
+
+    <div id="gamePausedMessage"
+         class="game-paused-message hidden">
+
+
+        <span>
+            ⏸️
+        </span>
+
+
+        <strong>
+            PAUSED
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME CLOCK STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="clockStatus"
+         class="clock-status hidden">
+
+
+        <span id="clockStatusText">
+            02:00
+        </span>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- GAME PAUSE MENU -->
+    <!-- ============================= -->
+
+
+    <div id="pauseMenu"
+         class="pause-menu hidden">
+
+
+        <div class="pause-menu-box">
+
+
+            <div class="pause-menu-title">
+                <span>⏸️</span>
+                <h2>GAME PAUSED</h2>
+            </div>
+
+
+            <button id="resumeGameButton"
+                    class="pause-menu-button"
+                    type="button">
+                ▶ RESUME GAME
+            </button>
+
+
+            <button id="pauseSettingsButton"
+                    class="pause-menu-button"
+                    type="button">
+                ⚙️ SETTINGS
+            </button>
+
+
+            <button id="pauseExitButtonLegacy"
+                    class="pause-menu-button exit"
+                    type="button">
+                🚪 EXIT TO LOBBY
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME SETTINGS POPUP -->
+    <!-- ============================= -->
+
+
+    <div id="inGameSettings"
+         class="in-game-settings hidden">
+
+
+        <div class="in-game-settings-box">
+
+
+            <div class="settings-title">
+
+
+                <h2>SETTINGS</h2>
+
+
+                <button id="closeInGameSettings"
+                        class="close-button"
+                        type="button">
+                    ✕
+                </button>
+
+
+            </div>
+
+
+            <div class="settings-content">
+
+
+                <div class="setting-row">
+
+
+                    <span>
+                        GAME SOUND
+                    </span>
+
+
+                    <button id="gameSoundToggle"
+                            class="toggle-button active"
+                            type="button">
+
+
+                        ON
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="setting-row">
+
+
+                    <span>
+                        GUN SOUND
+                    </span>
+
+
+                    <button id="gunSoundToggle"
+                            class="toggle-button active"
+                            type="button">
+
+
+                        ON
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="setting-row">
+
+
+                    <span>
+                        FOX SOUND
+                    </span>
+
+
+                    <button id="foxSoundToggle"
+                            class="toggle-button active"
+                            type="button">
+
+
+                        ON
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- User specifically requested Exit option -->
+
+
+            <button id="settingsGameExit"
+                    class="settings-exit-button"
+                    type="button">
+
+
+                🚪 EXIT
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- WIN REWARD PANEL -->
+    <!-- ============================= -->
+
+
+    <div id="winRewardPanel"
+         class="win-reward-panel hidden">
+
+
+        <div class="win-reward-content">
+
+
+            <div class="win-cup">
+                🏆
+            </div>
+
+
+            <h1>
+                VICTORY!
+            </h1>
+
+
+            <p>
+                ALL 3 FOXES DEFEATED
+            </p>
+
+
+
+
+            <div class="final-reward">
+
+
+                <span>
+                    COINS EARNED
+                </span>
+
+
+                <strong id="finalWinCoins">
+                    +450 🪙
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="final-combo">
+
+
+                <span>
+                    BEST COMBO
+                </span>
+
+
+                <strong id="finalWinCombo">
+                    0 HIT
+                </strong>
+
+
+            </div>
+
+
+
+
+            <button id="finalWinContinue"
+                    class="continue-button"
+                    type="button">
+
+
+                CONTINUE
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- DEAD RESULT PANEL -->
+    <!-- ============================= -->
+
+
+    <div id="deadResultPanel"
+         class="dead-result-panel hidden">
+
+
+        <div class="dead-result-content">
+
+
+            <div class="dead-icon">
+                💀
+            </div>
+
+
+            <h1>
+                DEAD
+            </h1>
+
+
+            <p>
+                GAME OVER
+            </p>
+
+
+
+
+            <div class="dead-result-row">
+
+
+                <span>
+                    FOXES DEFEATED
+                </span>
+
+
+                <strong id="finalDeadFoxes">
+                    0 / 3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="dead-result-row">
+
+
+                <span>
+                    COINS EARNED
+                </span>
+
+
+                <strong id="finalDeadCoins">
+                    0 🪙
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="dead-result-row">
+
+
+                <span>
+                    BEST COMBO
+                </span>
+
+
+                <strong id="finalDeadCombo">
+                    0 HIT
+                </strong>
+
+
+            </div>
+
+
+
+
+            <button id="finalDeadRetry"
+                    class="retry-button"
+                    type="button">
+
+
+                🔄 TRY AGAIN
+
+
+            </button>
+
+
+
+
+            <button id="finalDeadLobby"
+                    class="lobby-button"
+                    type="button">
+
+
+                🏠 BACK TO LOBBY
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY RECORD DATA -->
+    <!-- ============================= -->
+
+
+    <div id="historyRecords"
+         class="history-records">
+
+
+        <div class="history-record hidden"
+             data-history-index="0">
+
+
+            <div class="history-record-top">
+
+
+                <strong>
+                    GAME 1
+                </strong>
+
+
+                <span class="history-record-date">
+                    --
+                </span>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-result">
+
+
+                <span>
+                    RESULT
+                </span>
+
+
+                <strong class="history-record-status">
+                    WIN
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-details">
+
+
+                <span>
+                    🦊 <b class="history-record-foxes">3</b>
+                </span>
+
+
+                <span>
+                    🪙 <b class="history-record-coins">450</b>
+                </span>
+
+
+                <span>
+                    🔥 <b class="history-record-combo">3</b>
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="history-record hidden"
+             data-history-index="1">
+
+
+            <div class="history-record-top">
+
+
+                <strong>
+                    GAME 2
+                </strong>
+
+
+                <span class="history-record-date">
+                    --
+                </span>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-result">
+
+
+                <span>
+                    RESULT
+                </span>
+
+
+                <strong class="history-record-status">
+                    WIN
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-details">
+
+
+                <span>
+                    🦊 <b class="history-record-foxes">3</b>
+                </span>
+
+
+                <span>
+                    🪙 <b class="history-record-coins">450</b>
+                </span>
+
+
+                <span>
+                    🔥 <b class="history-record-combo">2</b>
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="history-record hidden"
+             data-history-index="2">
+
+
+            <div class="history-record-top">
+
+
+                <strong>
+                    GAME 3
+                </strong>
+
+
+                <span class="history-record-date">
+                    --
+                </span>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-result">
+
+
+                <span>
+                    RESULT
+                </span>
+
+
+                <strong class="history-record-status">
+                    DEAD
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="history-record-details">
+
+
+                <span>
+                    🦊 <b class="history-record-foxes">1</b>
+                </span>
+
+
+                <span>
+                    🪙 <b class="history-record-coins">150</b>
+                </span>
+
+
+                <span>
+                    🔥 <b class="history-record-combo">1</b>
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY EMPTY STATE -->
+    <!-- ============================= -->
+
+
+    <div id="historyEmptyState"
+         class="history-empty-state hidden">
+
+
+        <div class="history-empty-icon">
+            📜
+        </div>
+
+
+        <h3>
+            NO HISTORY
+        </h3>
+
+
+        <p>
+            Play a game to create your history.
+        </p>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- GAME AUDIO CONTROLS -->
+    <!-- ============================= -->
+
+
+    <div id="audioControls" class="audio-controls hidden">
+
+
+        <button id="muteAllButton"
+                class="audio-button"
+                type="button">
+
+
+            🔊 SOUND
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME START OVERLAY -->
+    <!-- ============================= -->
+
+
+    <div id="gameStartOverlay"
+         class="game-start-overlay hidden">
+
+
+        <div class="game-start-box">
+
+
+            <div class="game-start-icon">
+                🎯
+            </div>
+
+
+            <h1>
+                PROTECT THE FARM!
+            </h1>
+
+
+            <p>
+                Defeat all 3 foxes before time runs out.
+            </p>
+
+
+            <div class="game-rules">
+
+
+                <div class="rule">
+                    <span>🦊</span>
+                    <span>Defeat 3 Foxes</span>
+                </div>
+
+
+                <div class="rule">
+                    <span>❤️</span>
+                    <span>3 Lives</span>
+                </div>
+
+
+                <div class="rule">
+                    <span>🔫</span>
+                    <span>15 Bullets</span>
+                </div>
+
+
+                <div class="rule">
+                    <span>⏱️</span>
+                    <span>2 Minutes</span>
+                </div>
+
+
+            </div>
+
+
+            <button id="beginGameButton"
+                    class="begin-game-button"
+                    type="button">
+
+
+                START
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME HUD -->
+    <!-- ============================= -->
+
+
+    <div id="gameHUD"
+         class="game-hud">
+
+
+        <div class="hud-left">
+
+
+            <div class="hud-item">
+
+
+                <span class="hud-icon">
+                    🦊
+                </span>
+
+
+                <div>
+
+
+                    <small>
+                        FOXES
+                    </small>
+
+
+                    <strong id="hudFoxCount">
+                        0 / 3
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <div class="hud-item">
+
+
+                <span class="hud-icon">
+                    ❤️
+                </span>
+
+
+                <div>
+
+
+                    <small>
+                        LIVES
+                    </small>
+
+
+                    <strong id="hudLivesCount">
+                        3 / 3
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="hud-centre">
+
+
+            <div class="hud-timer">
+
+
+                <small>
+                    TIME
+                </small>
+
+
+                <strong id="hudTimer">
+                    02:00
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="hud-right">
+
+
+            <div class="hud-item">
+
+
+                <span class="hud-icon">
+                    🔫
+                </span>
+
+
+                <div>
+
+
+                    <small>
+                        BULLETS
+                    </small>
+
+
+                    <strong id="hudBulletCount">
+                        15
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <div class="hud-item">
+
+
+                <span class="hud-icon">
+                    🪙
+                </span>
+
+
+                <div>
+
+
+                    <small>
+                        COINS
+                    </small>
+
+
+                    <strong id="hudCoinCount">
+                        0
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME CONTROLS -->
+    <!-- ============================= -->
+
+
+    <div id="gameControlPanel"
+         class="game-control-panel">
+
+
+        <button id="scopeControl"
+                class="control-button scope-control"
+                type="button">
+
+
+            <span class="control-icon">
+                🔭
+            </span>
+
+
+            <span class="control-text">
+                SCOPE
+            </span>
+
+
+        </button>
+
+
+
+
+        <button id="shootControl"
+                class="control-button shoot-control"
+                type="button">
+
+
+            <span class="control-icon">
+                🔫
+            </span>
+
+
+            <span class="control-text">
+                SHOOT
+            </span>
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- RELOAD / BULLET INFO -->
+    <!-- ============================= -->
+
+
+    <div id="ammoPanel"
+         class="ammo-panel">
+
+
+        <div class="ammo-icon">
+            🔫
+        </div>
+
+
+        <div class="ammo-info">
+
+
+            <span>
+                AMMO
+            </span>
+
+
+            <strong id="ammoCount">
+                15
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- COMBO HUD -->
+    <!-- ============================= -->
+
+
+    <div id="comboHUD"
+         class="combo-hud hidden">
+
+
+        <span class="combo-fire">
+            🔥
+        </span>
+
+
+        <strong id="hudComboNumber">
+            0
+        </strong>
+
+
+        <span>
+            HIT COMBO
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- TARGET MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="targetMessage"
+         class="target-message hidden">
+
+
+        <span id="targetMessageText">
+            TARGET LOCKED
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FOX TIMER -->
+    <!-- ============================= -->
+
+
+    <div id="foxAppearanceTimer"
+         class="fox-appearance-timer hidden">
+
+
+        <span>
+            FOX APPEARS IN
+        </span>
+
+
+        <strong id="foxTimerSeconds">
+            3
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GAME COMPLETE MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="allFoxesDefeated"
+         class="all-foxes-defeated hidden">
+
+
+        <div class="complete-icon">
+            🏆
+        </div>
+
+
+        <h2>
+            ALL FOXES DEFEATED!
+        </h2>
+
+
+        <p>
+            Preparing your reward...
+        </p>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- TIME UP MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="timeUpMessage"
+         class="time-up-message hidden">
+
+
+        <div class="time-up-icon">
+            ⏰
+        </div>
+
+
+        <h2>
+            TIME UP!
+        </h2>
+
+
+        <p>
+            You couldn't defeat all the foxes.
+        </p>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LIFE LOST MESSAGE -->
+    <!-- ============================= -->
+
+
+    <div id="lifeLostPopup"
+         class="life-lost-popup hidden">
+
+
+        <div class="life-lost-icon">
+            ❤️
+        </div>
+
+
+        <h2>
+            LIFE LOST!
+        </h2>
+
+
+        <p id="lifeLostDescription">
+            A hen or dog was taken.
+        </p>
+
+
+        <strong id="remainingLivesText">
+            2 LIVES LEFT
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- RESULT SUMMARY -->
+    <!-- ============================= -->
+
+
+    <div id="resultSummary"
+         class="result-summary hidden">
+
+
+        <div class="result-summary-header">
+
+
+            <span id="resultSummaryIcon">
+                🏆
+            </span>
+
+
+            <h2 id="resultSummaryTitle">
+                GAME COMPLETE
+            </h2>
+
+
+        </div>
+
+
+
+
+        <div class="result-summary-body">
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    FOXES
+                </span>
+
+
+                <strong id="summaryFoxes">
+                    3 / 3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    LIVES
+                </span>
+
+
+                <strong id="summaryLives">
+                    3 / 3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    SHOTS
+                </span>
+
+
+                <strong id="summaryShots">
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    MISSES
+                </span>
+
+
+                <strong id="summaryMisses">
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    BEST COMBO
+                </span>
+
+
+                <strong id="summaryBestCombo">
+                    0 HIT
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="summary-item">
+
+
+                <span>
+                    COINS
+                </span>
+
+
+                <strong id="summaryCoins">
+                    +0 🪙
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- REWARD BREAKDOWN -->
+    <!-- ============================= -->
+
+
+    <div id="rewardBreakdown"
+         class="reward-breakdown hidden">
+
+
+        <h3>
+            REWARD
+        </h3>
+
+
+
+
+        <div class="reward-line">
+
+
+            <span>
+                Fox 1
+            </span>
+
+
+            <strong>
+                +150 🪙
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="reward-line">
+
+
+            <span>
+                Fox 2
+            </span>
+
+
+            <strong>
+                +150 🪙
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="reward-line">
+
+
+            <span>
+                Fox 3
+            </span>
+
+
+            <strong id="thirdFoxReward">
+                +150 🪙
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div id="comboBonusLine"
+             class="reward-line combo-line hidden">
+
+
+            <span>
+                3 HIT COMBO BONUS
+            </span>
+
+
+            <strong>
+                +100 🪙
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="reward-total">
+
+
+            <span>
+                TOTAL
+            </span>
+
+
+            <strong id="rewardTotal">
+                +450 🪙
+            </strong>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- FINAL BUTTONS -->
+    <!-- ============================= -->
+
+
+    <div id="resultButtons"
+         class="result-buttons hidden">
+
+
+        <button id="resultPlayAgain"
+                class="result-action-button primary"
+                type="button">
+
+
+            🔄 PLAY AGAIN
+
+
+        </button>
+
+
+
+
+        <button id="resultBackToLobby"
+                class="result-action-button"
+                type="button">
+
+
+            🏠 BACK TO LOBBY
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY FILTER -->
+    <!-- ============================= -->
+
+
+    <div id="historyFilter"
+         class="history-filter hidden">
+
+
+        <button id="showAllHistory"
+                class="history-filter-button active"
+                type="button">
+
+
+            ALL
+
+
+        </button>
+
+
+
+
+        <button id="showWinsHistory"
+                class="history-filter-button"
+                type="button">
+
+
+            WINS
+
+
+        </button>
+
+
+
+
+        <button id="showDeadHistory"
+                class="history-filter-button"
+                type="button">
+
+
+            DEAD
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY DETAILS -->
+    <!-- ============================= -->
+
+
+    <div id="historyDetailPanel"
+         class="history-detail-panel hidden">
+
+
+        <div class="history-detail-header">
+
+
+            <h2>
+                GAME HISTORY
+            </h2>
+
+
+            <button id="closeHistoryDetail"
+                    class="close-button"
+                    type="button">
+
+
+                ✕
+
+
+            </button>
+
+
+        </div>
+
+
+
+
+        <div class="history-detail-content">
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    RESULT
+                </span>
+
+
+                <strong id="detailResult">
+                    WIN
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    FOXES DEFEATED
+                </span>
+
+
+                <strong id="detailFoxes">
+                    3 / 3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    LIVES
+                </span>
+
+
+                <strong id="detailLives">
+                    3 / 3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    SHOTS
+                </span>
+
+
+                <strong id="detailShots">
+                    3
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    MISSES
+                </span>
+
+
+                <strong id="detailMisses">
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    BEST COMBO
+                </span>
+
+
+                <strong id="detailCombo">
+                    3 HIT
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    COINS
+                </span>
+
+
+                <strong id="detailCoins">
+                    +450 🪙
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="detail-item">
+
+
+                <span>
+                    TIME
+                </span>
+
+
+                <strong id="detailTime">
+                    01:00
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SAVE STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="saveStatus"
+         class="save-status hidden">
+
+
+        <span>
+            ✓
+        </span>
+
+
+        <span>
+            GAME SAVED
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- OFFLINE STATUS -->
+    <!-- ============================= -->
+
+
+    <div id="offlineStatus"
+         class="offline-status">
+
+
+        <span>
+            ●
+        </span>
+
+
+        <span>
+            OFFLINE
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GENERAL NOTIFICATION -->
+    <!-- ============================= -->
+
+
+    <div id="notification"
+         class="notification hidden">
+
+
+        <span id="notificationIcon">
+            ✓
+        </span>
+
+
+        <span id="notificationText">
+            Saved successfully
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- CONFIRM DIALOG -->
+    <!-- ============================= -->
+
+
+    <div id="confirmDialog"
+         class="confirm-dialog hidden">
+
+
+        <div class="confirm-dialog-box">
+
+
+            <h2 id="confirmDialogTitle">
+                CONFIRM
+            </h2>
+
+
+            <p id="confirmDialogMessage">
+                Are you sure?
+            </p>
+
+
+
+
+            <div class="confirm-dialog-buttons">
+
+
+                <button id="confirmDialogYes"
+                        type="button">
+
+
+                    YES
+
+
+                </button>
+
+
+
+
+                <button id="confirmDialogNo"
+                        type="button">
+
+
+                    NO
+
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SHOP SECTION -->
+    <!-- ============================= -->
+
+
+    <div id="shopSection"
+         class="shop-section hidden">
+
+
+        <div class="shop-header">
+
+
+            <h2>SHOP</h2>
+
+
+            <button id="closeShopButton"
+                    class="close-button"
+                    type="button">
+                ✕
+            </button>
+
+
+        </div>
+
+
+
+
+        <div class="shop-balance">
+
+
+            <span>
+                YOUR COINS
+            </span>
+
+
+            <strong id="shopCoinBalance">
+                0 🪙
+            </strong>
+
+
+        </div>
+
+
+
+
+        <!-- GUN SHOP -->
+
+
+        <div id="gunShop"
+             class="shop-category">
+
+
+            <h3>
+                🔫 GUNS
+            </h3>
+
+
+            <div class="shop-items">
+
+
+                <div class="shop-item"
+                     data-item-type="gun"
+                     data-item-id="gun-2">
+
+
+                    <div class="shop-item-icon">
+                        🔫
+                    </div>
+
+
+                    <h4>
+                        GUN 2
+                    </h4>
+
+
+                    <p>
+                        Better weapon
+                    </p>
+
+
+                    <strong>
+                        500 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="gun"
+                            data-buy-id="gun-2"
+                            data-price="500">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="shop-item"
+                     data-item-type="gun"
+                     data-item-id="gun-3">
+
+
+                    <div class="shop-item-icon">
+                        🔫
+                    </div>
+
+
+                    <h4>
+                        GUN 3
+                    </h4>
+
+
+                    <p>
+                        Advanced weapon
+                    </p>
+
+
+                    <strong>
+                        1000 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="gun"
+                            data-buy-id="gun-3"
+                            data-price="1000">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- SHOOTER SHOP -->
+
+
+        <div id="shooterShop"
+             class="shop-category">
+
+
+            <h3>
+                🧑 SHOOTERS
+            </h3>
+
+
+            <div class="shop-items">
+
+
+                <div class="shop-item"
+                     data-item-type="shooter"
+                     data-item-id="shooter-2">
+
+
+                    <div class="shop-item-icon">
+                        🧑
+                    </div>
+
+
+                    <h4>
+                        SHOOTER 2
+                    </h4>
+
+
+                    <p>
+                        New shooter
+                    </p>
+
+
+                    <strong>
+                        750 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="shooter"
+                            data-buy-id="shooter-2"
+                            data-price="750">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="shop-item"
+                     data-item-type="shooter"
+                     data-item-id="shooter-3">
+
+
+                    <div class="shop-item-icon">
+                        🧑
+                    </div>
+
+
+                    <h4>
+                        SHOOTER 3
+                    </h4>
+
+
+                    <p>
+                        Elite shooter
+                    </p>
+
+
+                    <strong>
+                        1500 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="shooter"
+                            data-buy-id="shooter-3"
+                            data-price="1500">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- BULLET SHOP -->
+
+
+        <div id="bulletShop"
+             class="shop-category">
+
+
+            <h3>
+                🔫 BULLETS
+            </h3>
+
+
+            <div class="shop-items">
+
+
+                <div class="shop-item"
+                     data-item-type="bullet"
+                     data-item-id="bullet-pack-5">
+
+
+                    <div class="shop-item-icon">
+                        🔫
+                    </div>
+
+
+                    <h4>
+                        5 BULLETS
+                    </h4>
+
+
+                    <p>
+                        Add 5 bullets
+                    </p>
+
+
+                    <strong>
+                        50 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="bullet"
+                            data-buy-id="bullet-pack-5"
+                            data-price="50"
+                            data-amount="5">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="shop-item"
+                     data-item-type="bullet"
+                     data-item-id="bullet-pack-15">
+
+
+                    <div class="shop-item-icon">
+                        🔫
+                    </div>
+
+
+                    <h4>
+                        15 BULLETS
+                    </h4>
+
+
+                    <p>
+                        Add 15 bullets
+                    </p>
+
+
+                    <strong>
+                        120 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="bullet"
+                            data-buy-id="bullet-pack-15"
+                            data-price="120"
+                            data-amount="15">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="shop-item"
+                     data-item-type="bullet"
+                     data-item-id="bullet-pack-30">
+
+
+                    <div class="shop-item-icon">
+                        🔫
+                    </div>
+
+
+                    <h4>
+                        30 BULLETS
+                    </h4>
+
+
+                    <p>
+                        Add 30 bullets
+                    </p>
+
+
+                    <strong>
+                        220 🪙
+                    </strong>
+
+
+                    <button class="buy-shop-item"
+                            type="button"
+                            data-buy-type="bullet"
+                            data-buy-id="bullet-pack-30"
+                            data-price="220">
+
+
+                        BUY
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- PROFILE SECTION -->
+    <!-- ============================= -->
+
+
+    <div id="profileSection"
+         class="profile-section hidden">
+
+
+        <div class="profile-header">
+
+
+            <h2>PROFILE</h2>
+
+
+            <button id="closeProfileButton"
+                    class="close-button"
+                    type="button">
+                ✕
+            </button>
+
+
+        </div>
+
+
+
+
+        <div class="profile-avatar">
+            🧑
+        </div>
+
+
+
+
+        <div class="profile-name">
+
+
+            <span>
+                PLAYER
+            </span>
+
+
+            <strong id="profilePlayerName">
+                Player
+            </strong>
+
+
+        </div>
+
+
+
+
+        <div class="profile-stats">
+
+
+            <div class="profile-stat">
+
+
+                <span>
+                    🪙
+                </span>
+
+
+                <small>
+                    COINS
+                </small>
+
+
+                <strong id="profileCoins">
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="profile-stat">
+
+
+                <span>
+                    🎮
+                </span>
+
+
+                <small>
+                    GAMES
+                </small>
+
+
+                <strong id="profileGames">
+                    0
+                </strong>
+
+
+            </div>
+
+
+
+
+            <div class="profile-stat">
+
+
+                <span>
+                    🏆
+                </span>
+
+
+                <small>
+                    WINS
+                </small>
+
+
+                <strong id="profileWins">
+                    0
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <button id="profileInventoryButton"
+                class="profile-action-button"
+                type="button">
+
+
+            🎒 MY INVENTORY
+
+
+        </button>
+
+
+
+
+        <button id="profileHistoryButton"
+                class="profile-action-button"
+                type="button">
+
+
+            📜 GAME HISTORY
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- HISTORY SECTION -->
+    <!-- ============================= -->
+
+
+    <div id="historySection"
+         class="history-section hidden">
+
+
+        <div class="history-section-header">
+
+
+            <h2>
+                GAME HISTORY
+            </h2>
+
+
+            <button id="closeHistoryButton"
+                    class="close-button"
+                    type="button">
+                ✕
+            </button>
+
+
+        </div>
+
+
+
+
+        <div id="historyListLegacy"
+             class="history-list">
+
+
+            <!-- Saved history cards will be inserted here -->
+
+
+        </div>
+
+
+
+
+        <div id="historyNoGames"
+             class="history-no-games">
+
+
+            <div>
+                📜
+            </div>
+
+
+            <h3>
+                NO GAMES YET
+            </h3>
+
+
+            <p>
+                Your last 3 games will be saved here.
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MAIN MENU -->
+    <!-- ============================= -->
+
+
+    <div id="mainMenu"
+         class="main-menu hidden">
+
+
+        <button id="menuStartButton"
+                class="menu-button"
+                type="button">
+
+
+            🎮 START GAME
+
+
+        </button>
+
+
+        <button id="menuProfileButton"
+                class="menu-button"
+                type="button">
+
+
+            👤 PROFILE
+
+
+        </button>
+
+
+        <button id="menuShopButton"
+                class="menu-button"
+                type="button">
+
+
+            🛒 SHOP
+
+
+        </button>
+
+
+        <button id="menuHistoryButton"
+                class="menu-button"
+                type="button">
+
+
+            📜 HISTORY
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LOBBY COIN DISPLAY -->
+    <!-- ============================= -->
+
+
+    <div id="lobbyCoinDisplay"
+         class="lobby-coin-display">
+
+
+        <span class="lobby-coin-icon">
+            🪙
+        </span>
+
+
+        <strong id="lobbyCoinAmount">
+            0
+        </strong>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LOBBY BUTTONS -->
+    <!-- ============================= -->
+
+
+    <div id="lobbyButtons"
+         class="lobby-buttons">
+
+
+        <button id="lobbyStartButton"
+                class="lobby-start-button"
+                type="button">
+
+
+            <span>
+                🎮
+            </span>
+
+
+            <strong>
+                START GAME
+            </strong>
+
+
+        </button>
+
+
+
+
+        <button id="lobbyProfileButton"
+                class="lobby-small-button"
+                type="button">
+
+
+            👤 PROFILE
+
+
+        </button>
+
+
+
+
+        <button id="lobbyShopButton"
+                class="lobby-small-button"
+                type="button">
+
+
+            🛒 SHOP
+
+
+        </button>
+
+
+
+
+        <button id="lobbyHistoryButton"
+                class="lobby-small-button"
+                type="button">
+
+
+            📜 HISTORY
+
+
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- SETTINGS -->
+    <!-- ============================= -->
+
+
+    <div id="settingsPanel"
+         class="settings-panel hidden">
+
+
+        <div class="settings-box">
+
+
+            <div class="settings-header">
+
+
+                <h2>
+                    ⚙️ SETTINGS
+                </h2>
+
+
+                <button id="closeSettingsButton"
+                        class="close-button"
+                        type="button">
+
+
+                    ✕
+
+
+                </button>
+
+
+            </div>
+
+
+
+
+            <div class="settings-options">
+
+
+                <div class="settings-option">
+
+
+                    <span>
+                        🔊 SOUND
+                    </span>
+
+
+                    <button id="lobbySoundToggle"
+                            class="toggle-button active"
+                            type="button">
+
+
+                        ON
+
+
+                    </button>
+
+
+                </div>
+
+
+
+
+                <div class="settings-option">
+
+
+                    <span>
+                        🎵 MUSIC
+                    </span>
+
+
+                    <button id="musicToggle"
+                            class="toggle-button active"
+                            type="button">
+
+
+                        ON
+
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- ============================= -->
+            <!-- GAME POLICY -->
+            <!-- ============================= -->
+
+
+            <div id="gamePolicy"
+                 class="game-policy">
+
+
+                <h3>
+                    GAME POLICY
+                </h3>
+
+
+                <p>
+                    This is an offline game.
+                    Your game progress, coins and
+                    game history are saved locally
+                    on this device.
+                </p>
+
+
+                <p>
+                    A maximum of 3 recent game
+                    history records are stored.
+                </p>
+
+
+                <p>
+                    Game rewards are virtual coins
+                    used inside the game.
+                </p>
+
+
+            </div>
+
+
+
+
+            <button id="settingsExitButtonLegacy"
+                    class="settings-exit-button"
+                    type="button">
+
+
+                🚪 EXIT
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- EXIT GAME SCREEN -->
+    <!-- ============================= -->
+
+
+    <div id="exitScreen"
+         class="exit-screen hidden">
+
+
+        <div class="exit-screen-box">
+
+
+            <div class="exit-icon">
+                👋
+            </div>
+
+
+            <h2>
+                GAME EXITED
+            </h2>
+
+
+            <p>
+                Your saved coins and history
+                are stored on this device.
+            </p>
+
+
+            <button id="returnToLobbyButton"
+                    class="return-lobby-button"
+                    type="button">
+
+
+                🏠 RETURN TO LOBBY
+
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- LOADING SCREEN -->
+    <!-- ============================= -->
+
+
+    <div id="loadingScreenLegacy"
+         class="loading-screen hidden">
+
+
+        <div class="loading-box">
+
+
+            <div class="loading-spinner">
+                ◌
+            </div>
+
+
+            <h2>
+                LOADING GAME...
+            </h2>
+
+
+            <p id="loadingText">
+                Please wait
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- GLOBAL MESSAGE BOX -->
+    <!-- ============================= -->
+
+
+    <div id="globalMessage"
+         class="global-message hidden">
+
+
+        <span id="globalMessageIcon">
+            ℹ️
+        </span>
+
+
+        <span id="globalMessageText">
+            Message
+        </span>
+
+
+    </div>
+
+
+
+
+    <!-- ============================= -->
+    <!-- AUDIO ELEMENTS -->
+    <!-- ============================= -->
+
+
+    <audio id="lobbyAudio"
+           preload="auto"
+           loop>
+
+
+    </audio>
+
+
+
+
+    <audio id="gameAudio"
+           preload="auto"
+           loop>
+
+
+    </audio>
+
+
+
+
+    <audio id="gunAudio"
+           preload="auto">
+
+
+    </audio>
+
+
+
+
+    <audio id="foxAudio"
+           preload="auto">
+
+
+    </audio>
+
+
+
+
+    <audio id="animalAudio"
+           preload="auto">
+
+
+    </audio>
+
+
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT CONNECTION -->
+    <!-- ============================= -->
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+
+</html>
+
+
+
+
+
+
+
+
+
